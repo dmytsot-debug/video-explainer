@@ -21,47 +21,6 @@
 
 ---
 
-## Three Visual Styles (`--style auto | 3d | motion | illustrated`)
-
-All three modes share the exact same audio, word-sync, caption, transition, QA, and mastering engine — only the visual stage and finishing grade swap to fit your topic:
-
-| `--style 3d` (3D Studio + Documentary) | `--style motion` (Linear / SaaS) | `--style illustrated` (Editorial Ink) |
-| :---: | :---: | :---: |
-| ![3D Studio Mode](assets/style-3d.jpg) | ![Linear Motion Mode](assets/style-motion.jpg) | ![Editorial Ink Mode](assets/style-illustrated.jpg) |
-| **Apple Keynote / Veritasium** | **Linear / Stripe Launch Film** | **Vox / Storyset Character** |
-| Three.js PBR cutaways (`<ThreeStage>`), spherical orbital camera sweeps, NASA/Wikimedia photos with live SVG callouts (`<AnnotatedMedia>`), and cinema film grain. | Obsidian dark-glass cards (`<GlassCard>`), drifting aurora backdrops, masked typography reveals, animated metric bars, and technical cross-section diffs (`<ComparePanel>`). | Warm archival cream paper & charcoal-ink world starring an articulated SVG host (`maya`, `alex`, `sam`) with auto-blinks, gaze tracking, and voice-reactive lip sync. |
-| **Best for:** Hardware, electronics, space, physics, mechanical cutaways. | **Best for:** Software, product, economics, DFM, data stories. | **Best for:** Biology, health, education, everyday concepts, storytelling. |
-
-> **Auto-routing (`--style auto`):** When you don't specify a mode, the agent inspects the topic and routes physical mechanisms/space → `3d`, software/metrics/processes → `motion`, and human/biological/story-driven topics → `illustrated`.
-
----
-
-## How It Works
-
-Instead of generating fragile slideshow frames or calling expensive video-gen APIs, `video-explainer` drives **real programmable motion graphics in Remotion** through an autonomous 6-stage pipeline:
-
-```mermaid
-flowchart LR
-    A["Prompt, Doc, URL or Codebase"] --> B["1. Script & Beats<br/>(12-13 shots, ~60s)"]
-    B --> C["2. Word-Exact Audio<br/>(Edge-TTS + Music + 8 SFX)"]
-    C --> D["3. Real Media Fetch<br/>(NASA / Wikimedia Commons)"]
-    D --> E["4. Visual Stage<br/>(3D / Motion / Illustrated)"]
-    E --> F["5. Pre-Render QA<br/>(Contact Sheet Check)"]
-    F --> G["6. 1080p MP4 Render<br/>(-14 LUFS Mastered)"]
-```
-
-### Key Engineering Highlights
-
-- **Word-Exact Visual & Foley Sync:** Narration is synthesized *first*, producing millisecond word boundaries (`timestamps.json` & `beats.json`). `createWordSync()` locks camera impacts, callouts, character gestures, and 8 procedural `<FoleyCue>` effects (`whoosh`, `pop`, `chime`, `tick`, `splash`, `zap`, `thud`, `hum`) to exact spoken syllables.
-- **Realistic Easing vs. Mathematical Linearity:** Physical objects, characters, and 3D/2.5D camera moves use smooth ease-in-out / ease-out / spring curves (`EASE.inOut`, `EASE.dramatic`, `springProgress`). `linearMath()` is reserved strictly for constant-rate scientific phenomena (constant-RPM spin, DC drift, wave phase, plots).
-- **Zero Plain Opacity Cross-Fades:** Scenes connect through `<ZoomThroughPortal>`, `<LiquidWaveWipe>`, or continuous orbital camera sweeps.
-- **Mandatory Pre-Render Visual QA:** Before committing to a full 1080p MP4 render, `scripts/render_qa_frames.mjs` captures every shot in one fast bundle and stitches a PNG contact sheet (`qa-contact-sheet.png`) using pure Node `zlib` so the agent inspects for layout, clipping, WebGL health, and Silhouette-Test defects first.
-- **100% Node.js Stack (Zero Python / Zero Global FFmpeg):** Uses Remotion's bundled FFmpeg/FFprobe binaries for audio normalization, mastering, and verification. No separate Python or FFmpeg install needed.
-- **Cloud-Drive Safe Staging:** Temporary render workspaces (including `node_modules`) are staged in OS temp outside OneDrive/Dropbox to avoid cloud-sync churn, then cleaned up after `ffprobe` verification.
-- **Broadcast Mastering (`-14 LUFS`):** Procedural ambient synth music (`generate_music.mjs`) auto-ducks smoothly beneath narration (`-20 dB` speech pocket), then `master_video.mjs` masters the final MP4 to `-14 LUFS / -1.5 dBTP`.
-
----
-
 ## Installation & Quick Start
 
 ### Prerequisites
@@ -105,6 +64,47 @@ By default, narration uses free Microsoft Edge neural voices (`en-US-AndrewMulti
 
 - `ELEVENLABS_API_KEY` — ElevenLabs TTS with word timestamps
 - `OPENAI_API_KEY` — OpenAI TTS API
+
+---
+
+## Three Visual Styles (`--style auto | 3d | motion | illustrated`)
+
+All three modes share the exact same audio, word-sync, caption, transition, QA, and mastering engine — only the visual stage and finishing grade swap to fit your topic:
+
+| `--style 3d` (3D Studio + Documentary) | `--style motion` (Linear / SaaS) | `--style illustrated` (Editorial Ink) |
+| :---: | :---: | :---: |
+| ![3D Studio Mode](assets/style-3d.jpg) | ![Linear Motion Mode](assets/style-motion.jpg) | ![Editorial Ink Mode](assets/style-illustrated.jpg) |
+| **Apple Keynote / Veritasium** | **Linear / Stripe Launch Film** | **Vox / Storyset Character** |
+| Three.js PBR cutaways (`<ThreeStage>`), spherical orbital camera sweeps, NASA/Wikimedia photos with live SVG callouts (`<AnnotatedMedia>`), and cinema film grain. | Obsidian dark-glass cards (`<GlassCard>`), drifting aurora backdrops, masked typography reveals, animated metric bars, and technical cross-section diffs (`<ComparePanel>`). | Warm archival cream paper & charcoal-ink world starring an articulated SVG host (`maya`, `alex`, `sam`) with auto-blinks, gaze tracking, and voice-reactive lip sync. |
+| **Best for:** Hardware, electronics, space, physics, mechanical cutaways. | **Best for:** Software, product, economics, DFM, data stories. | **Best for:** Biology, health, education, everyday concepts, storytelling. |
+
+> **Auto-routing (`--style auto`):** When you don't specify a mode, the agent inspects the topic and routes physical mechanisms/space → `3d`, software/metrics/processes → `motion`, and human/biological/story-driven topics → `illustrated`.
+
+---
+
+## How It Works
+
+Instead of generating fragile slideshow frames or calling expensive video-gen APIs, `video-explainer` drives **real programmable motion graphics in Remotion** through an autonomous 6-stage pipeline:
+
+```mermaid
+flowchart LR
+    A["Prompt, Doc, URL or Codebase"] --> B["1. Script & Beats<br/>(12-13 shots, ~60s)"]
+    B --> C["2. Word-Exact Audio<br/>(Edge-TTS + Music + 8 SFX)"]
+    C --> D["3. Real Media Fetch<br/>(NASA / Wikimedia Commons)"]
+    D --> E["4. Visual Stage<br/>(3D / Motion / Illustrated)"]
+    E --> F["5. Pre-Render QA<br/>(Contact Sheet Check)"]
+    F --> G["6. 1080p MP4 Render<br/>(-14 LUFS Mastered)"]
+```
+
+### Key Engineering Highlights
+
+- **Word-Exact Visual & Foley Sync:** Narration is synthesized *first*, producing millisecond word boundaries (`timestamps.json` & `beats.json`). `createWordSync()` locks camera impacts, callouts, character gestures, and 8 procedural `<FoleyCue>` effects (`whoosh`, `pop`, `chime`, `tick`, `splash`, `zap`, `thud`, `hum`) to exact spoken syllables.
+- **Realistic Easing vs. Mathematical Linearity:** Physical objects, characters, and 3D/2.5D camera moves use smooth ease-in-out / ease-out / spring curves (`EASE.inOut`, `EASE.dramatic`, `springProgress`). `linearMath()` is reserved strictly for constant-rate scientific phenomena (constant-RPM spin, DC drift, wave phase, plots).
+- **Zero Plain Opacity Cross-Fades:** Scenes connect through `<ZoomThroughPortal>`, `<LiquidWaveWipe>`, or continuous orbital camera sweeps.
+- **Mandatory Pre-Render Visual QA:** Before committing to a full 1080p MP4 render, `scripts/render_qa_frames.mjs` captures every shot in one fast bundle and stitches a PNG contact sheet (`qa-contact-sheet.png`) using pure Node `zlib` so the agent inspects for layout, clipping, WebGL health, and Silhouette-Test defects first.
+- **100% Node.js Stack (Zero Python / Zero Global FFmpeg):** Uses Remotion's bundled FFmpeg/FFprobe binaries for audio normalization, mastering, and verification. No separate Python or FFmpeg install needed.
+- **Cloud-Drive Safe Staging:** Temporary render workspaces (including `node_modules`) are staged in OS temp outside OneDrive/Dropbox to avoid cloud-sync churn, then cleaned up after `ffprobe` verification.
+- **Broadcast Mastering (`-14 LUFS`):** Procedural ambient synth music (`generate_music.mjs`) auto-ducks smoothly beneath narration (`-20 dB` speech pocket), then `master_video.mjs` masters the final MP4 to `-14 LUFS / -1.5 dBTP`.
 
 ---
 
