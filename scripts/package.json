@@ -1,0 +1,10 @@
+{
+  "name": "video-explainer-scripts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cross-platform Node.js ESM utility scripts for the video-explainer Agent Skill",
+  "dependencies": {
+    "@andresaya/edge-tts": "^1.9.2"
+  }
+}

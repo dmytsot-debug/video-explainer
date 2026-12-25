@@ -1,0 +1,1 @@
+export { MotionCanvas } from "./MotionCanvas";

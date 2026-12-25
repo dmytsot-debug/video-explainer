@@ -1,0 +1,17 @@
+node_modules/
+runs/
+demos/
+out/
+scratch/
+.remotion/
+.cache/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.mp4
+*.log
+.DS_Store
+Thumbs.db
